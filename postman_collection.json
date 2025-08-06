@@ -1,0 +1,98 @@
+{
+	"info": {
+		"name": "HackRx 6.0 - RAG API",
+		"description": "Complete API collection for HackRx Intelligent Query System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": ["{{baseUrl}}"],
+					"path": ["health"]
+				},
+				"description": "Check if API is running"
+			}
+		},
+		{
+			"name": "Query Insurance Document",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_KEY}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"documents\": \"https://www.bajajallianz.com/content/dam/bagic/health-insurance/sales-brochure-global-health-care.pdf\",\n  \"questions\": [\n    \"What is the policy cancellation period?\",\n    \"Does this policy cover dental treatment?\",\n    \"What are the major exclusions?\",\n    \"How to file a claim?\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/hackrx/run",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "hackrx", "run"]
+				},
+				"description": "Query insurance policy document with multiple questions"
+			}
+		},
+		{
+			"name": "Query Legal Document",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_KEY}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"documents\": \"https://example.com/legal-document.pdf\",\n  \"questions\": [\n    \"What are the terms and conditions?\",\n    \"What are the penalties for breach?\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/hackrx/run",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "hackrx", "run"]
+				},
+				"description": "Query legal document"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:8000",
+			"description": "Base URL for local development"
+		},
+		{
+			"key": "API_KEY",
+			"value": "hackrx_secret_token_2024",
+			"description": "API authentication token"
+		}
+	]
+}

@@ -1,0 +1,61 @@
+{
+	"info": {
+		"name": "HackRx 6.0 API",
+		"description": "Complete API collection for HackRx project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Query Document",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_KEY}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"documents\": \"https://www.bajajallianz.com/content/dam/bagic/health-insurance/sales-brochure-global-health-care.pdf\",\n  \"questions\": [\n    \"What is the policy cancellation period?\",\n    \"Does this policy cover dental treatment?\",\n    \"What are the exclusions?\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/v1/hackrx/run",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "v1", "hackrx", "run"]
+				}
+			}
+		},
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": ["{{baseUrl}}"],
+					"path": ["health"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:8000"
+		},
+		{
+			"key": "API_KEY",
+			"value": "hackrx_secret_token_2024"
+		}
+	]
+}
